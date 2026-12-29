@@ -1,0 +1,49 @@
+# Version control and CI/CD
+.git
+.gitignore
+.github
+
+# Environment files and secrets
+.env
+.env.*
+
+# Virtual environments
+.venv
+venv
+env
+ENV
+
+# Python caches and build artifacts
+__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+.eggs
+build
+dist
+
+# Testing, linting, and local databases
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+tests
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Documentation (keep README.md for pyproject.toml package metadata)
+docs
+*.md
+!README.md
+
+# Docker files and IDE/OS metadata
+Dockerfile
+docker-compose.yml
+.dockerignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
