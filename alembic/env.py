@@ -36,9 +36,11 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode with a live SQLAlchemy engine."""
+    connect_args = {"connect_timeout": 10} if database_url.startswith("postgresql") else {}
     connectable = create_engine(
         database_url,
         poolclass=pool.NullPool,
+        connect_args=connect_args,
     )
 
     with connectable.connect() as connection:

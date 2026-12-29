@@ -30,12 +30,21 @@ class Settings(BaseSettings):
     postgres_password: str = ""
     database_url: str | None = None
 
+    @staticmethod
+    def _normalize_database_url(url: str) -> str:
+        """Ensure bare postgres/postgresql URLs use the psycopg driver."""
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
     @computed_field
     @property
     def sqlalchemy_database_url(self) -> str:
         """Return the configured database URL or build one from POSTGRES_* variables."""
         if self.database_url:
-            return self.database_url
+            return self._normalize_database_url(self.database_url.strip())
 
         user = quote_plus(self.postgres_user)
         password = quote_plus(self.postgres_password)

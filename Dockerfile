@@ -35,9 +35,9 @@ COPY --chown=appuser:appgroup alembic.ini ./
 
 USER appuser
 
-EXPOSE 8000
+EXPOSE 10000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD ["python", "-c", "import os, urllib.request; port = os.environ.get('PORT') or '8000'; urllib.request.urlopen(f'http://127.0.0.1:{port}/health', timeout=3)"]
+    CMD ["python", "-c", "import os, urllib.request; port = os.environ.get('PORT') or '10000'; urllib.request.urlopen(f'http://127.0.0.1:{port}/health', timeout=3)"]
 
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-8000}\""]
+CMD ["sh", "-c", "echo 'Running database migrations...' && alembic upgrade head && echo 'Starting Uvicorn server...' && exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-10000}\""]

@@ -14,10 +14,13 @@ class Base(DeclarativeBase):
 
 
 settings = get_settings()
+database_url = settings.sqlalchemy_database_url
+connect_args = {"connect_timeout": 10} if database_url.startswith("postgresql") else {}
 
 engine = create_engine(
-    settings.sqlalchemy_database_url,
+    database_url,
     pool_pre_ping=True,
+    connect_args=connect_args,
 )
 
 SessionLocal = sessionmaker(
